@@ -54,6 +54,15 @@ Dự án được bao phủ bằng bộ Unit test để đảm bảo an toàn ch
 python3 -m unittest discover tests
 ```
 
+### 3. Chạy Telegram Bot (Giám sát qua điện thoại)
+
+Clawbot tích hợp sẵn một bot Telegram để bạn nhận báo cáo và ra lệnh cào dữ liệu từ xa mà không cần động vào server.
+
+1. **Cấu hình**: Copy file `.env.example` thành `.env` và điền `TELEGRAM_BOT_TOKEN` (từ @BotFather) cùng `AUTHORIZED_CHAT_ID` (để bảo mật chỉ bạn mới dùng được).
+2. **Kích hoạt môi trường**: `source .venv/bin/activate`
+3. **Chạy bot**: `python3 clawbot/exporter/telegram_bot.py`
+4. **Trải nghiệm**: Lên Telegram gõ lệnh `/status` để xem định giá NAV, hoặc `/scrape` để quét dữ liệu tức thì.
+
 ## 📝 Cơ chế Database Upsert
 
 Khi chạy `python3 main.py` lặp lại nhiều lần trong cùng 1 ngày, dữ liệu NAV sẽ không bị lưu trùng lặp. Hệ thống sử dụng cơ chế `ON CONFLICT DO UPDATE` của SQLite để tự động cập nhật giá mới nhất và thời gian quét cuối cùng, tránh tình trạng duplicate bản ghi lịch sử.

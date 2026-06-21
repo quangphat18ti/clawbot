@@ -31,4 +31,4 @@ Dưới đây là tiến trình phát triển dự án Clawbot theo lộ trình 
 ## Giai đoạn 4 — Exporter Layer
 
 - [ ] Obsidian Exporter: Xây dựng hàm đọc template, sinh chuỗi Markdown và xuất thẳng báo cáo định kỳ ra file YYYY-MM.md trong vault Obsidian.
-- [ ] Telegram Bot: Cài đặt Long-polling bot qua Telegram Bot API để gửi cảnh báo định kỳ (17:30) và nhận lệnh từ người dùng (ví dụ `/status`, `/rebalance`).
+- [x] Telegram Bot: Đã cài đặt Long-polling bot qua Telegram Bot API, tích hợp bảo mật qua Chat ID cá nhân. Đã hỗ trợ các lệnh: `/status` (xem trạng thái danh mục) và `/scrape` (cào dữ liệu thủ công). Tính năng tự động cảnh báo lúc 17:30 sẽ hoàn thiện sau khi làm xong Giai đoạn 3 (Computation Layer).
