@@ -1,0 +1,48 @@
+# SQLite Database và Cache Data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Môi trường ảo (Virtual Environment)
+venv/
+.venv/
+env/
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Thư mục cấu hình IDE và OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+test_data_dir/
