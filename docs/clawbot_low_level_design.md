@@ -116,7 +116,7 @@ class NavSourceAdapter(ABC):
 ### 3.2 Phân loại nguồn theo kết quả spike (Giai đoạn 0 của HLD)
 
 | Loại nguồn        | Cách triển khai                                                                      | Ví dụ sản phẩm                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+|-------------------|--------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
 | API công khai     | Gọi trực tiếp endpoint kiểu FMarket public API (như cách thư viện vnstock đang dùng) | Các quỹ niêm yết trên FMarket: VESAF, DCDS, SSI-SCA...                                  |
 | Scrape HTML       | `requests` + `BeautifulSoup` hoặc `playwright` nếu trang render bằng JS              | Sản phẩm không có API công khai, ví dụ một số quỹ VCBF nếu không xuất hiện trên FMarket |
 | Nhập tay (MANUAL) | Không scrape — tính theo công thức lãi suất hợp đồng đã biết trước                   | Tiền gửi tiết kiệm kỳ hạn, VNDBF nếu là sản phẩm tiền gửi thuần                         |

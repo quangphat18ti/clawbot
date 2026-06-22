@@ -13,10 +13,38 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 from clawbot.db.connection import get_connection
 from clawbot.scraper.runner import run_daily_scrape
 
-logging.basicConfig(
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    level=logging.INFO
-)
+class ColorFormatter(logging.Formatter):
+    """Logging Formatter có màu sắc và cấu trúc giống zerolog trong Golang"""
+    RESET = "\033[0m"
+    CYAN = "\033[36m"
+    YELLOW = "\033[33m"
+    RED = "\033[31m"
+    GRAY = "\033[90m"
+
+    def format(self, record):
+        # Chọn màu prefix dựa vào level
+        if record.levelno == logging.INFO:
+            level_fmt = f"{self.CYAN}INF{self.RESET}"
+        elif record.levelno == logging.WARNING:
+            level_fmt = f"{self.YELLOW}WRN{self.RESET}"
+        elif record.levelno >= logging.ERROR:
+            level_fmt = f"{self.RED}ERR{self.RESET}"
+        else:
+            level_fmt = f"{self.GRAY}DBG{self.RESET}"
+            
+        # Format giống zerolog console writer: time | level | message
+        log_fmt = f"{self.GRAY}%(asctime)s{self.RESET} | {level_fmt} | %(message)s"
+        formatter = logging.Formatter(log_fmt, datefmt="%I:%M%p")
+        return formatter.format(record)
+
+# Xóa các handler cũ nếu có và áp dụng format mới
+root_logger = logging.getLogger()
+if root_logger.hasHandlers():
+    root_logger.handlers.clear()
+
+handler = logging.StreamHandler()
+handler.setFormatter(ColorFormatter())
+logging.basicConfig(level=logging.INFO, handlers=[handler])
 
 load_dotenv()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")

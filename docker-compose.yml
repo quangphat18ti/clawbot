@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  telegram_bot:
+    build: .
+    container_name: clawbot_telegram
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    command: python3 clawbot/exporter/telegram_bot.py
+
+  dashboard:
+    build: .
+    container_name: clawbot_dashboard
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8501:8501"
+    command: python3 clawbot/exporter/start_dashboard.py

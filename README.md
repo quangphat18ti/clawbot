@@ -63,6 +63,14 @@ Clawbot tích hợp sẵn một bot Telegram để bạn nhận báo cáo và ra
 3. **Chạy bot**: `python3 clawbot/exporter/telegram_bot.py`
 4. **Trải nghiệm**: Lên Telegram gõ lệnh `/status` để xem định giá NAV, hoặc `/scrape` để quét dữ liệu tức thì.
 
+### 4. Bật Web Dashboard (Giao diện đẹp, Realtime)
+
+Clawbot tích hợp sẵn một Dashboard tự động đẩy lên Internet để bạn có thể xem trên điện thoại bất cứ lúc nào qua một đường link bảo mật.
+
+1. Chạy lệnh tự động hóa: `python3 clawbot/exporter/start_dashboard.py`
+2. Hệ thống sẽ **tự động bật Web**, **mở đường hầm Cloudflare**, lấy đường link HTTPS và gửi thẳng vào ứng dụng **Telegram** của bạn.
+3. Khi không dùng nữa, quay lại Terminal ấn `Ctrl + C`, mọi thứ sẽ được dọn dẹp tắt ngầm an toàn và bot sẽ nhắn tin báo "Dashboard Offline".
+
 ## 📝 Cơ chế Database Upsert
 
 Khi chạy `python3 main.py` lặp lại nhiều lần trong cùng 1 ngày, dữ liệu NAV sẽ không bị lưu trùng lặp. Hệ thống sử dụng cơ chế `ON CONFLICT DO UPDATE` của SQLite để tự động cập nhật giá mới nhất và thời gian quét cuối cùng, tránh tình trạng duplicate bản ghi lịch sử.
